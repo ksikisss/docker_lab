@@ -6,9 +6,9 @@ const { Pool } = require('pg');
 const pool = new Pool({
     host: 'database',
     port: 5432,
-    user: 'postgres',
-    password: 'student',
-    database: 'labdb'
+    user: process.env.POSTGRES_USER,
+    password: process.env.POSTGRES_PASSWORD,
+    database: process.env.POSTGRES_DB
 });
 // Створення HTTP-сервера
 const server = http.createServer(async (req, res) => {
